@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101216"/><stop offset=".52" stop-color="#24272b"/><stop offset="1" stop-color="#111317"/></linearGradient>
+  <radialGradient id="glowY"><stop stop-color="#FFE500" stop-opacity=".55"/><stop offset="1" stop-color="#FFE500" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowO"><stop stop-color="#E87532" stop-opacity=".38"/><stop offset="1" stop-color="#E87532" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width="1"/></pattern>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE500" stop-opacity=".8"/><stop offset="1" stop-color="#E87532" stop-opacity=".15"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<g filter="url(#blur)"><ellipse cx="260" cy="230" rx="420" ry="310" fill="url(#glowY)"/><ellipse cx="1570" cy="800" rx="510" ry="380" fill="url(#glowO)"/><ellipse cx="1050" cy="100" rx="390" ry="240" fill="#6c7f96" opacity=".25"/></g>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<g fill="none" stroke-linecap="round">
+  <path d="M-40 760 C260 620 350 820 610 650 S990 390 1210 520 1550 740 1980 410" stroke="url(#line)" stroke-width="2" opacity=".65"/>
+  <path d="M-30 850 C240 700 390 900 660 740 S1030 480 1280 620 1630 820 1970 560" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M250 0V1080M1660 0V1080" stroke="#fff" stroke-opacity=".07" stroke-dasharray="4 14"/>
+</g>
+<g fill="#d9e3ef" fill-opacity=".28" font-family="monospace" font-size="22">
+  <text x="90" y="170">01  /  DIGITAL SYSTEMS</text><text x="90" y="208">const ideas = create();</text><text x="90" y="246">interface.design(vision);</text>
+  <text x="1430" y="250">01001001  10100110</text><text x="1430" y="288">function imagine() {</text><text x="1430" y="326">  return impact;</text><text x="1430" y="364">}</text>
+  <text x="1120" y="930">CREATIVE TECHNOLOGY  /  2026</text>
+</g>
+<g fill="#FFE500"><circle cx="610" cy="650" r="5"/><circle cx="1210" cy="520" r="5"/><circle cx="1660" cy="740" r="4"/></g>
+<g fill="none" stroke="#fff" stroke-opacity=".18"><circle cx="610" cy="650" r="28"/><circle cx="1210" cy="520" r="42"/><circle cx="1660" cy="740" r="24"/></g>
+</svg>
