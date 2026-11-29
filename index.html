@@ -248,6 +248,52 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(100, 100, 100, 0.5) transparent;
   }
+  
+/* --- Evolution progressive : fond CS + contenant liquid glass --- */
+html { scroll-behavior: smooth; }
+body {
+  background-color: #171717 !important;
+  background-image:
+    linear-gradient(135deg, rgba(12, 14, 18, .42), rgba(12, 14, 18, .20)),
+    url('images/computer-science-background.svg') !important;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+#main-content {
+  background: rgba(255, 255, 255, .62) !important;
+  color: #171717 !important;
+  border: 1px solid rgba(255, 255, 255, .46);
+  border-radius: 1.35rem;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .38);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+  max-height: min(68vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+html.dark #main-content {
+  background: rgba(23, 23, 23, .66) !important;
+  color: #f3f4f6 !important;
+  border-color: rgba(255, 255, 255, .18);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+@media (max-width: 768px) {
+  body { background-attachment: scroll; }
+  #main-content {
+    max-height: calc(100vh - 230px);
+    border-radius: 1rem;
+    padding: 1.1rem;
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, #main-content { scroll-behavior: auto; }
+}
+
   </style>
 
 
@@ -314,14 +360,14 @@
         businessLevel: "Auto-entrepreneur",
         role : "Fondateur - Fa communication",
         home: {
-          description: "Studio de communication créative basé à Lomé.",
+          description: "Studio créatif et digital basé à Lomé.",
           slogan: "La passion de toujours mieux faire.",
           metaDescription: "Ayi Yann Yves Jibidar, consultant IT, créatif digital et fondateur de Fa Communication. Expert en stratégie, graphisme, développement web, dessin, et gestion de serveur VPS."
         },
         fa: {
           title: "Fa Communication - Nos Services",
-          description: "Studio de communication créative fondé en 2015 à Lomé par Ayi Yann Yves Jibidar, spécialisé dans la communication sur mesure : conseils, identité, publicité, digital, événementiel, graphisme, dessin.",
-          metaDescription: "Fa Communication - Studio de communication créative à Lomé. Services : conseils, identité, publicité, digital, événementiel, graphisme, dessin. Expert en stratégie de communication.",
+          description: "Studio créatif et digital fondé en 2015 à Lomé par Ayi Yann Yves Jibidar, spécialisé dans la communication sur mesure : conseils, identité, publicité, digital, événementiel, graphisme, dessin.",
+          metaDescription: "Fa Communication - Studio créatif et digital à Lomé. Services : conseils, identité, publicité, digital, événementiel, graphisme, dessin. Expert en stratégie de communication.",
           keywords: "conseils · identité · publicité · digital · événementiel · graphisme · dessin",
           services: {
             title: "Nos Services",
@@ -365,7 +411,7 @@
         },
         yo: {
           title: "Ayi Yann Yves Jibidar - Profil",
-          description: "Je suis le fondateur unique de Fa Communication, un studio de communication créative basé à Lomé, Togo. Je suis développeur web, sysadmin, administrateur de base de données, graphiste, rédacteur web et dessinateur. J'interviens également comme consultant IT, apportant mon expertise dans la conception et l'optimisation de solutions numériques et digitales. Je réalise chaque projet de A à Z.",
+          description: "Je suis le fondateur unique de Fa Communication, un Studio créatif et digital basé à Lomé, Togo. Je suis développeur web, sysadmin, administrateur de base de données, graphiste, rédacteur web et dessinateur. J'interviens également comme consultant IT, apportant mon expertise dans la conception et l'optimisation de solutions numériques et digitales. Je réalise chaque projet de A à Z.",
           metaDescription: "Ayi Yann Yves Jibidar - Fondateur de Fa Communication, consultant IT, développeur web, graphiste, illustrateur. Expert en solutions numériques à Lomé, Togo.",
           competences: ["Stratégie Digitale", "Développement Fullstack", "UX/UI Design", "DevOps", "Administration VPS", "Identité visuelle", "Graphisme", "Dessin"],
           collaboration: {
