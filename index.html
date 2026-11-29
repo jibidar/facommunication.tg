@@ -74,7 +74,7 @@
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Material+Symbols+Outlined" rel="stylesheet" />
 
   <style>
     :root {
@@ -349,6 +349,39 @@ html.dark #main-content {
     column-gap: 1.25rem;
     row-gap: 1rem;
   }
+}
+
+
+/* Typographie FA : Inter pour la lecture, Manrope pour les titres */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #171717;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.025em;
+}
+#main-content {
+  color: #171717 !important;
+}
+#main-content p,
+#main-content li,
+#main-content address,
+#main-content label {
+  color: #171717;
+}
+html.dark body,
+html.dark #main-content {
+  color: #f3f4f6;
+}
+html.dark #main-content p,
+html.dark #main-content li,
+html.dark #main-content address,
+html.dark #main-content label {
+  color: inherit;
 }
 
   </style>
