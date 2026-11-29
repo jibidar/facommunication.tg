@@ -855,57 +855,45 @@ html.dark #main-content {
 
 // Fonction pour gérer la recherche sur le blog
 function performBlogSearch() {
-  const searchTerm = document.getElementById('blogSearch').value.trim();
-  
+  const input = document.getElementById('blogSearch');
+  const searchTerm = input ? input.value.trim() : '';
+
   if (!searchTerm) {
+    if (input) input.focus();
     alert(currentLang === 'fr' ? 'Veuillez saisir un terme de recherche' : 'Please enter a search term');
     return;
   }
 
-  // Afficher les résultats de recherche
+  // Recherche limitée à l'index Google du blog Wo.
+  const searchUrl = new URL('https://www.google.com/search');
+  searchUrl.searchParams.set('q', 'site:blog.facommunication.tg ' + searchTerm);
+
+  // Préparer un lien de secours visible si le navigateur bloque le nouvel onglet.
   const resultsDiv = document.getElementById('searchResults');
   const resultsListDiv = document.getElementById('searchResultsList');
-  
-  resultsDiv.classList.remove('hidden');
-  resultsListDiv.innerHTML = `
-    <div class="flex items-center justify-center py-4">
-      <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-yellow-500"></div>
-      <span class="ml-2">${currentLang === 'fr' ? 'Recherche en cours...' : 'Searching...'}</span>
-    </div>
-  `;
+  if (resultsDiv && resultsListDiv) {
+    resultsDiv.classList.remove('hidden');
+    resultsListDiv.replaceChildren();
 
-  // Ouvrir la recherche Google avec l'opérateur site:
-  const searchUrl = `https://www.google.com/search?q=site:blog.facommunication.tg ${encodeURIComponent(searchTerm)}`;
-  
-  // Simuler des résultats (en réalité, on redirige vers Google)
-  setTimeout(() => {
-    resultsListDiv.innerHTML = `
-      <div class="space-y-3">
-        <div class="text-sm text-gray-200 dark:text-gray-200 mb-3 font-light">
-          ${currentLang === 'fr' ? 'Recherche pour' : 'Searching for'}: "<strong>${searchTerm}</strong>"
-        </div>
-        <div class="bg-white text-white dark:bg-gray-700 p-3 rounded border-l-4 border-yellow-400">
-          <p class="text-sm  dark:text-gray-200 mb-2">
-            ${currentLang === 'fr' ? 'Les résultats de recherche s\'ouvriront dans un nouvel onglet Google.' : 'Search results will open in a new Google tab.'}
-          </p>
-          <a href="${searchUrl}" target="_blank" class="inline-flex items-center text-yellow-600 hover:text-yellow-700 dark:text-yellow-400 dark:hover:text-yellow-300 text-sm font-medium">
-            ${currentLang === 'fr' ? 'Voir les résultats' : 'View results'}
-            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-          </a>
-        </div>
-        <div class="text-white text-sm dark:text-gray-300">
-          ${currentLang === 'fr' ? 'Recherche limitée au site blog.facommunication.tg' : 'Search limited to blog.facommunication.tg'}
-        </div>
-      </div>
-    `;
-  }, 1000);
+    const message = document.createElement('p');
+    message.className = 'text-sm text-white dark:text-gray-200 mb-3';
+    message.textContent = currentLang === 'fr'
+      ? 'Recherche dans les pages indexées de blog.facommunication.tg pour : ' + searchTerm
+      : 'Searching indexed pages on blog.facommunication.tg for: ' + searchTerm;
 
-  // Optionnel: ouvrir directement la recherche Google
-  // window.open(searchUrl, '_blank');
+    const link = document.createElement('a');
+    link.href = searchUrl.toString();
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'inline-flex items-center text-yellow-300 hover:text-yellow-200 text-sm font-semibold underline underline-offset-4';
+    link.textContent = currentLang === 'fr' ? 'Afficher les résultats Google ↗' : 'View Google results ↗';
+
+    resultsListDiv.append(message, link);
+  }
+
+  // L'ouverture est déclenchée directement par le clic ou la touche Entrée.
+  window.open(searchUrl.toString(), '_blank', 'noopener,noreferrer');
 }
-
 
 // Fonction pour gérer la touche Entrée dans la barre de recherche
 function handleSearchKeyPress(event) {
