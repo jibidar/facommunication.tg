@@ -322,6 +322,35 @@ html.dark #main-content {
   #main-content { scroll-behavior: auto; }
 }
 
+
+/* Navigation principale : icône au-dessus du libellé, sans déplacer le logo */
+.main-navigation .main-nav-link {
+  min-width: 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main-navigation .main-nav-link .material-symbols-outlined {
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 300;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 32;
+}
+.main-navigation .main-nav-link > span:last-child {
+  font-size: .8rem;
+  line-height: 1.2;
+}
+@media (max-width: 640px) {
+  .main-navigation {
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: 1rem;
+  }
+}
+
   </style>
 
 
@@ -355,12 +384,12 @@ html.dark #main-content {
   </div>
 
   <!-- Menu navigation -->
-  <nav class="flex justify-center gap-6 py-4 text-sm text-gray-700 dark:text-gray-300 fade-in">
-    <a href="#" onclick="switchContent('home')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">home</span> Home</a>
-    <a href="#" onclick="switchContent('fa')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">business</span> Fa</a>
-    <a href="#" onclick="switchContent('yo')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">accessibility</span> Yann</a>
-    <a href="#" onclick="switchContent('wo')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">campaign</span> Wo</a>
-    <a href="#" onclick="switchContent('he')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">lock</span> He</a>
+  <nav class="main-navigation flex justify-center gap-6 py-4 text-sm text-gray-700 dark:text-gray-300 fade-in" aria-label="Navigation principale">
+    <a href="#" onclick="switchContent('home')" class="main-nav-link flex flex-col items-center gap-2 hover:text-yellow-500 transition"><span class="material-symbols-outlined">home</span><span>Home</span></a>
+    <a href="#" onclick="switchContent('fa')" class="main-nav-link flex flex-col items-center gap-2 hover:text-yellow-500 transition"><span class="material-symbols-outlined">business</span><span>Fa</span></a>
+    <a href="#" onclick="switchContent('yo')" class="main-nav-link flex flex-col items-center gap-2 hover:text-yellow-500 transition"><span class="material-symbols-outlined">accessibility</span><span>Yann</span></a>
+    <a href="#" onclick="switchContent('wo')" class="main-nav-link flex flex-col items-center gap-2 hover:text-yellow-500 transition"><span class="material-symbols-outlined">campaign</span><span>Wo</span></a>
+    <a href="#" onclick="switchContent('he')" class="main-nav-link flex flex-col items-center gap-2 hover:text-yellow-500 transition"><span class="material-symbols-outlined">lock</span><span>He</span></a>
     <img src="images/facommunication-logo.svg" alt="Logo Fa Communication" class="h-48">
   </nav>
 
