@@ -250,7 +250,12 @@
   }
   
 /* --- Evolution progressive : fond CS + contenant liquid glass --- */
-html { scroll-behavior: smooth; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+html { scroll-behavior: auto; }
 body {
   background-color: #171717 !important;
   background-image:
@@ -260,7 +265,23 @@ body {
   background-size: cover;
   background-attachment: fixed;
 }
+body > .flex.flex-col.min-h-screen {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
 #main-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
   background: rgba(255, 255, 255, .62) !important;
   color: #171717 !important;
   border: 1px solid rgba(255, 255, 255, .46);
@@ -268,11 +289,22 @@ body {
   box-shadow: 0 24px 70px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .38);
   -webkit-backdrop-filter: blur(24px) saturate(155%);
   backdrop-filter: blur(24px) saturate(155%);
-  max-height: min(68vh, 760px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
+}
+#main-content:hover,
+#main-content:focus-within,
+#main-content:focus {
+  scrollbar-color: rgba(100, 100, 100, .48) transparent;
+}
+#main-content::-webkit-scrollbar { width: 7px; }
+#main-content::-webkit-scrollbar-track { background: transparent; }
+#main-content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 8px;
+}
+#main-content:hover::-webkit-scrollbar-thumb,
+#main-content:focus-within::-webkit-scrollbar-thumb,
+#main-content:focus::-webkit-scrollbar-thumb {
+  background: rgba(100, 100, 100, .48);
 }
 html.dark #main-content {
   background: rgba(23, 23, 23, .66) !important;
@@ -282,8 +314,8 @@ html.dark #main-content {
 }
 @media (max-width: 768px) {
   body { background-attachment: scroll; }
+  body > .flex.flex-col.min-h-screen { height: 100vh; height: 100dvh; }
   #main-content {
-    max-height: calc(100vh - 230px);
     border-radius: 1rem;
     padding: 1.1rem;
     -webkit-backdrop-filter: blur(18px) saturate(145%);
@@ -291,7 +323,7 @@ html.dark #main-content {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html, #main-content { scroll-behavior: auto; }
+  #main-content { scroll-behavior: auto; }
 }
 
   </style>
