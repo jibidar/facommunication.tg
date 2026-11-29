@@ -82,7 +82,7 @@
       --color-bg: #ffffff;
       --color-bg-secondary: #f8fafc;
       --color-header: #f8fafc;
-      --color-footer: #f1f5f9;
+      --color-footer: transparent;
       --color-text: #23272f;
       --color-text-secondary: #555;
       --color-primary: #fbbf24;
@@ -209,7 +209,7 @@
       color: var(--color-btn-text) !important;
     }
     footer {
-      background: var(--color-footer);
+      background: transparent !important;
       color: var(--color-text-secondary);
       text-align: center;
       padding: 1rem 0;
@@ -257,7 +257,7 @@ html, body {
 }
 html { scroll-behavior: auto; }
 body {
-  background-color: #000000 !important;
+  background-color: var(--color-bg) !important;
   background-image: url('images/Wallpaper%20Jibidar.png') !important;
   background-position: center center;
   background-repeat: no-repeat;
