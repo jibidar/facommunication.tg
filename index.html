@@ -260,51 +260,69 @@
         <link rel="manifest" href="/site.webmanifest">
         <meta name="msapplication-TileColor" content="#ffc40d">
         <meta name="theme-color" content="#ffffff">
-</head>
+<style>
+:root{--ink:#171717;--muted:#777777;--mist:#E9E9E7;--paper:#FFFFFF;--orange:#E87532;--fa-yellow:#FFE500;--glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.86);--line:rgba(23,23,23,.08);--shadow:0 28px 90px rgba(18,18,18,.16)}
+html.dark{--ink:#F7F7F5;--muted:#B8B8B5;--mist:#242423;--paper:#171717;--glass:rgba(25,25,24,.66);--glass-strong:rgba(30,30,29,.84);--line:rgba(255,255,255,.10);--shadow:0 28px 90px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:#d8d7d2;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:color .35s}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(125deg,rgba(23,23,23,.24),rgba(232,229,220,.10)),url("images/cover.jpg") center/cover no-repeat,radial-gradient(ellipse at 18% 18%,#f7f4eb 0%,transparent 42%),linear-gradient(135deg,#c9c8c2,#eeeae2 48%,#c9c7c0);transform:scale(1.025)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(242,241,237,.12);backdrop-filter:blur(2px);pointer-events:none}html.dark body:after{background:rgba(12,12,12,.34)}
+.site-stage{min-height:100vh;padding:clamp(16px,3.2vw,48px);display:flex;align-items:center;justify-content:center}
+.site-frame{width:min(1440px,100%);min-height:min(900px,calc(100vh - 2 * clamp(16px,3.2vw,48px)));max-height:calc(100vh - 2 * clamp(16px,3.2vw,48px));display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:32px;background:var(--glass);border:1px solid rgba(255,255,255,.48);box-shadow:var(--shadow);backdrop-filter:blur(30px) saturate(145%);-webkit-backdrop-filter:blur(30px) saturate(145%);isolation:isolate}
+html.dark .site-frame{border-color:rgba(255,255,255,.10)}
+.site-header{padding:clamp(22px,3vw,42px) clamp(22px,4vw,58px) 0;display:grid;grid-template-columns:minmax(180px,1fr) auto minmax(180px,1fr);align-items:center;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:15px;min-width:0;text-decoration:none!important;color:var(--ink)!important}.brand img{width:clamp(160px,18vw,245px);height:auto;max-height:82px;object-fit:contain;object-position:left center;display:block}.brand-note{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);line-height:1.55;max-width:125px}
+.header-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px}
+.utility-button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line)!important;border-radius:50%!important;background:rgba(255,255,255,.32)!important;color:var(--ink)!important;padding:0!important;margin:0!important;transition:transform .25s,background .25s}.utility-button:hover{transform:translateY(-2px);background:var(--fa-yellow)!important;color:var(--ink)!important}.utility-button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-nav{display:flex;justify-content:center;align-items:stretch;gap:clamp(8px,2.2vw,30px);padding:24px 28px 23px;margin:8px clamp(18px,3vw,42px) 0;border-bottom:1px solid var(--line)}
+.nav-item{min-width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 10px 10px;border-radius:16px;text-decoration:none!important;color:var(--muted)!important;font-size:11px;font-weight:550;letter-spacing:.025em;transition:color .25s,background .25s,transform .25s;position:relative}
+.nav-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.nav-item:hover{color:var(--ink)!important;background:rgba(255,255,255,.34);transform:translateY(-2px)}.nav-item.active{color:var(--ink)!important;background:rgba(255,229,0,.16)}.nav-item.active:after{content:"";position:absolute;bottom:0;width:16px;height:3px;border-radius:5px;background:var(--fa-yellow)}.nav-item.active svg{transform:translateY(-1px)}
+.content-shell{flex:1;min-height:0;overflow:auto;margin:0 clamp(14px,2.3vw,32px);padding:clamp(18px,2.5vw,34px) clamp(8px,1.5vw,20px) 26px;scrollbar-width:thin;scrollbar-color:rgba(119,119,119,.35) transparent}
+#main-content{width:100%;max-width:1180px;margin:0 auto;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:var(--ink)}
+#main-content h1,#main-content h2,#main-content h3{color:var(--ink)!important;letter-spacing:-.035em}#main-content p,#main-content li,#main-content address{color:var(--muted)}#main-content a{color:var(--ink)!important;text-decoration:none}#main-content a:hover{color:var(--orange)!important}
+#main-content section,#main-content article{border-radius:22px}#main-content img{border-radius:22px;object-fit:cover}
+#main-content .bg-white,#main-content .bg-gray-50,#main-content .bg-gray-100{background:var(--glass-strong)!important}#main-content .shadow-md,#main-content .shadow-xl{box-shadow:0 12px 35px rgba(23,23,23,.06)!important}
+#main-content .text-yellow-600,#main-content .text-yellow-500{color:#9B8500!important}#main-content .bg-yellow-500{background:var(--fa-yellow)!important;color:var(--ink)!important}#main-content .bg-orange-400{background:var(--orange)!important;color:#fff!important}
+#main-content input{background:var(--glass-strong)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:13px 15px}#main-content button{background:var(--fa-yellow)!important;color:var(--ink)!important;border-radius:14px!important;padding:12px 18px!important}
+#main-content .text-gray-900,#main-content .text-gray-800,#main-content .text-gray-700,#main-content .text-gray-600{color:var(--ink)!important}#main-content .text-gray-500,#main-content .text-gray-400{color:var(--muted)!important}
+.site-footer{padding:14px 24px 22px;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.035em}.site-footer span{color:var(--orange)}
+@media(max-width:850px){.site-frame{max-height:none;min-height:calc(100vh - 32px)}.site-header{grid-template-columns:1fr auto}.brand-note{display:none}.site-nav{gap:4px;padding:16px 4px 18px;margin:8px 14px 0;overflow-x:auto;justify-content:flex-start}.nav-item{min-width:64px;padding:8px 7px;font-size:10px}.content-shell{overflow:visible}}
+@media(max-width:520px){.site-stage{padding:9px}.site-frame{border-radius:23px;min-height:calc(100vh - 18px)}.site-header{padding:20px 18px 0;gap:10px}.brand img{width:154px;max-height:58px}.header-actions{gap:6px}.utility-button{width:36px;height:36px}.site-nav{margin-left:8px;margin-right:8px;gap:0}.nav-item{min-width:58px;gap:6px;font-size:9px}.nav-item svg{width:19px;height:19px}.content-shell{margin:0 8px;padding:18px 8px 24px}.site-footer{padding:12px 15px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<style>
+.home-composition{max-width:1080px;margin:auto;padding:12px 4px}.home-intro{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(25px,5vw,70px);min-height:330px}
+.eyebrow{font-size:10px!important;letter-spacing:.2em;color:var(--muted)!important;font-weight:650;margin:0 0 22px!important}.eyebrow span{color:var(--orange)}
+.home-copy h1{font-size:clamp(42px,6.2vw,78px);line-height:.99;font-weight:430;letter-spacing:-.075em!important;margin:0 0 23px}.home-copy h1 em{font-style:normal;color:var(--muted)}
+.home-lead{font-size:15px;line-height:1.8;max-width:440px;color:var(--muted)!important}.home-actions{display:flex;align-items:center;gap:30px;margin-top:28px}.text-link{font-size:12px;font-weight:650;border-bottom:1px solid var(--fa-yellow);padding-bottom:7px}.text-link span{color:var(--orange);margin-left:8px}.home-mark{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.home-art{height:300px;position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(233,233,231,.22));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px rgba(255,255,255,.7),0 18px 50px rgba(23,23,23,.06)}
+html.dark .home-art{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.015));border-color:rgba(255,255,255,.1)}
+.art-orbit{position:absolute;border:1px solid rgba(119,119,119,.27);border-radius:50%;width:260px;height:260px;left:50%;top:50%;transform:translate(-50%,-50%)}.orbit-two{width:190px;height:190px;border-style:dashed;opacity:.55}
+.art-yellow{position:absolute;width:145px;height:145px;border-radius:50%;background:var(--fa-yellow);left:calc(50% - 98px);top:calc(50% - 70px);box-shadow:0 18px 50px rgba(255,229,0,.24)}.art-orange{position:absolute;width:78px;height:78px;border-radius:50%;background:var(--orange);left:calc(50% + 35px);top:calc(50% + 18px);box-shadow:0 12px 35px rgba(232,117,50,.22)}
+.art-caption{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);font-size:76px;line-height:.8;font-weight:800;letter-spacing:-.11em;color:#171717;mix-blend-mode:multiply}.art-caption small{display:block;font-size:7px;letter-spacing:.19em;margin:13px 0 0 7px;font-weight:650}
+.art-coordinate{position:absolute;right:20px;bottom:17px;font-size:9px;line-height:1.6;letter-spacing:.12em;color:var(--muted);text-align:right}
+.home-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:24px}.home-card{position:relative;min-height:172px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:20px;background:var(--glass-strong);box-shadow:0 10px 30px rgba(23,23,23,.035);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;text-decoration:none!important;overflow:hidden}.home-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(23,23,23,.09)}
+.card-index{font-size:9px;letter-spacing:.15em;color:var(--muted)}.card-symbol{position:absolute;right:20px;top:15px;font-size:18px;color:var(--orange)}.home-card h2{font-size:23px;line-height:1.05;font-weight:480;margin:22px 0 10px;letter-spacing:-.055em!important}.home-card p{font-size:11px;line-height:1.5;margin:0;color:var(--muted)!important}
+.card-studio{background:rgba(255,229,0,.13)}html.dark .card-studio{background:rgba(255,229,0,.09)}.card-wo{background:rgba(232,117,50,.07)}
+.home-bottom{display:flex;justify-content:space-between;gap:15px;padding:23px 2px 0;margin-top:6px;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.home-intro{grid-template-columns:1fr;gap:22px}.home-art{height:240px;max-width:560px;width:100%;margin:auto}.home-cards{grid-template-columns:1fr 1fr}.home-card:last-child{grid-column:span 2}}
+@media(max-width:480px){.home-copy h1{font-size:47px}.home-cards{grid-template-columns:1fr}.home-card:last-child{grid-column:auto}.home-card{min-height:145px}.home-bottom{flex-direction:column;gap:7px}}
+</style></head><body><div class="site-stage"><div class="site-frame">
+<header class="site-header"><a class="brand" href="#" onclick="switchContent('home');return false" aria-label="FA Communication, accueil"><img src="images/facommunication-logo.svg" alt="FA Communication"><span class="brand-note">Studio créatif<br>et digital · Lomé</span></a><div></div><div class="header-actions">
+<button class="utility-button" type="button" id="themeToggle" aria-label="Changer de thème" title="Mode clair / sombre"><svg viewBox="0 0 24 24"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/></svg></button>
+<button class="utility-button" type="button" id="langToggle" aria-label="Switch language" title="Français / English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0-18"/></svg></button></div></header>
+<nav class="site-nav" aria-label="Navigation principale">
+<a href="#accueil" class="nav-item active" data-view="home" onclick="switchContent('home');return false"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
+<a href="#profil" class="nav-item" data-view="yo" onclick="switchContent('yo');return false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>Profil</span></a>
 
+<a href="#studio" class="nav-item" data-view="fa" onclick="switchContent('fa');return false"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-5h6v5M8 10h.01M16 10h.01"/></svg><span>Studio FA</span></a>
 
-<body class=" min-h-screen text-gray-900 dark:text-white font-sans antialiased bg-cover bg-center bg-fixed transition-colors duration-300"
-      style="background-image: url('images/background_00.jpg');">
- <!-- Conteneur principal en colonne -->
-  <div class="flex flex-col min-h-screen">
-    
-
-  <!-- Barre de recherche + Toggle -->
-  <div class="w-full py-4 px-6 flex justify-center  sticky top-0 z-50">
-    <input type="text" placeholder="Taper : fa, yo, he, wo, home pour naviguer" class="w-full max-w-lg px-4 py-2 border rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" oninput="switchContent(this.value.toLowerCase())">
-    <div class="flex gap-2 ml-4">
-      <button onclick="document.documentElement.classList.toggle('dark')" class="text-sm bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition">dark/light</button>
-      <button onclick="toggleLang()" class="text-sm bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition">Fr/En</button>
-    </div>
-
-
-  </div>
-
-  <!-- Menu navigation -->
-  <nav class="flex justify-center gap-6 py-4 text-sm text-gray-700 dark:text-gray-300 fade-in">
-    <a href="#" onclick="switchContent('home')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">home</span> Home</a>
-    <a href="#" onclick="switchContent('fa')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">business</span> Fa</a>
-    <a href="#" onclick="switchContent('yo')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">accessibility</span> Yo</a>
-    <a href="#" onclick="switchContent('wo')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">campaign</span> Wo</a>
-    <a href="#" onclick="switchContent('he')" class="flex items-center gap-1 hover:text-yellow-500 transition"><span class="material-symbols-outlined">lock</span> He</a>
-    <img src="images/facommunication-logo.svg" alt="Logo Fa Communication" class="h-48">
-  </nav>
-
-  <!-- Zone de contenu dynamique -->
-
-  <main id="main-content" class=" w-full max-w-4xl mx-auto mt-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-xl shadow-xl p-6 fade-in" tabindex="0" aria-live="polite">
-    
-  
-    <!-- Le contenu de la page sera injecté ici par défaut -->
-</main>
-
- 
-<br><br><br>
-  <footer class="mt-auto text-center text-xs text-gray-500 py-4 ">
-    © 2025 Powered and designed by Ayi Yann Yves Jibidar – Fa Communication. Tous droits réservés.
-  </footer>
-</div>
-  <script>
+<a href="#wo" class="nav-item" data-view="wo" onclick="switchContent('wo');return false"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/></svg><span>Wo · Blog</span></a>
+<a href="#contact" class="nav-item" data-view="he" onclick="switchContent('he');return false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a></nav>
+<div class="content-shell"><main id="main-content" tabindex="0" aria-live="polite"></main></div>
+<footer class="site-footer">© 2026 <span>FA Communication</span> · Ayi Yann Yves Jibidar · Tous droits réservés</footer>
+</div></div>
+<script>
     // Dictionnaire étendu pour la traduction complète
     const dict = {
       fr: {
@@ -612,32 +630,21 @@
 
     const views = {
       home: () => `
-        <section class="text-center py-10 px-4" itemscope itemtype="https://schema.org/Organization">
-          <header>
-            <h1 class="text-4xl md:text-5xl font-light text-gray-900 dark:text-white mb-4" itemprop="name">FA COMMUNICATION</h1>
-            <p class="text-lg md:text-xl font-light text-gray-600 dark:text-gray-300 mb-6" itemprop="description">${dict[currentLang].home.description}</p>
-          </header>
-          <div class="max-w-3xl mx-auto">
-            <p class="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-6" itemprop="keywords">${dict[currentLang].fa.keywords}</p>
-            <nav class="flex flex-wrap justify-center gap-3 text-sm mb-6" aria-label="Réseaux sociaux">
-              <a class="hover:text-yellow-500 transition-colors duration-200" target="_blank" href="http://www.facebook.com/facommunication" itemprop="sameAs" rel="noopener">Facebook</a>
-              <span class="text-gray-500">|</span>
-              <a class="hover:text-yellow-500 transition-colors duration-200" target="_blank" href="https://www.instagram.com/fa_communication" itemprop="sameAs" rel="noopener">Instagram</a>
-              <span class="text-gray-500">|</span>
-              <a class="hover:text-yellow-500 transition-colors duration-200" href="mailto:contact@facommunication.tg" itemprop="email">contact@facommunication.tg</a>
-              <span class="text-gray-500">|</span>
-              <a class="hover:text-yellow-500 transition-colors duration-200" target="_blank" href="https://www.linkedin.com/company/facommunication" itemprop="sameAs" rel="noopener">LinkedIn</a>
-              <span class="text-gray-500">|</span>
-              <a class="hover:text-yellow-500 transition-colors duration-200" target="_blank" href="https://wa.me/22899737106" itemprop="sameAs" rel="noopener">WhatsApp</a>
-            </nav>
-            <address class="not-italic text-xs text-gray-500 dark:text-gray-400 mb-6" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-              <span itemprop="addressLocality">Lomé</span>, <span itemprop="addressCountry">Togo</span>
-            </address>
-            <p class="text-lg md:text-xl font-light text-gray-600 dark:text-gray-300">${dict[currentLang].home.slogan}</p>
-          </div>
-        </section>
-      `,
-      
+<section class="home-composition" itemscope itemtype="https://schema.org/Organization">
+ <div class="home-intro"><div class="home-copy">
+  <p class="eyebrow">FA COMMUNICATION <span>—</span> LOMÉ · INTERNATIONAL</p>
+  <h1 itemprop="name">L'idée juste.<br><em>La forme singulière.</em></h1>
+  <p class="home-lead" itemprop="description">${dict[currentLang].home.description} ${dict[currentLang].home.slogan}</p>
+  <div class="home-actions"><a href="#" onclick="switchContent('yo');return false" class="text-link">Découvrir le fondateur <span>↗</span></a><span class="home-mark">01 / 05</span></div>
+ </div><div class="home-art" aria-label="Composition graphique FA Communication">
+  <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-yellow"></div><div class="art-orange"></div><div class="art-caption">FA<small>STUDIO CRÉATIF & DIGITAL</small></div><span class="art-coordinate">06°08' N<br>01°13' E</span>
+ </div></div>
+ <div class="home-cards">
+  <a href="#" onclick="switchContent('yo');return false" class="home-card card-profile"><span class="card-index">01 — PROFIL</span><span class="card-symbol">↗</span><h2>Une vision<br>personnelle.</h2><p>Consultant IT · Créatif multidisciplinaire</p></a>
+  <a href="#" onclick="switchContent('fa');return false" class="home-card card-studio"><span class="card-index">02 — STUDIO</span><span class="card-symbol">✳</span><h2>Des idées<br>qui prennent forme.</h2><p>Conseil, identité, publicité, digital, graphisme.</p></a>
+  <a href="https://blog.facommunication.tg" class="home-card card-wo" target="_blank" rel="noopener"><span class="card-index">03 — WO / LE BLOG</span><span class="card-symbol">↗</span><h2>Regarder<br>autrement.</h2><p>Culture, idées, regards et récits.</p></a>
+ </div><div class="home-bottom"><span>La passion de toujours mieux faire.</span><span>© FA COMMUNICATION · DEPUIS 2015</span></div>
+</section>`,
       fa: () => `
         <div class="w-full max-w-6xl mx-auto px-4">
           <section itemscope itemtype="https://schema.org/Organization" class="mb-12">
@@ -904,5 +911,10 @@ function askAI() {
     renderContent('home');
     updateMeta();
   </script>
-</body>
-</html>
+<script>
+(function(){const root=document.documentElement;const saved=localStorage.getItem('fa-theme');if(saved==='dark')root.classList.add('dark');
+document.getElementById('themeToggle').addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('fa-theme',root.classList.contains('dark')?'dark':'light')});
+document.getElementById('langToggle').addEventListener('click',toggleLang);
+const originalSwitch=window.switchContent;window.switchContent=function(value){originalSwitch(value);document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===value))};
+document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));a.classList.add('active')}));})();
+</script></body></html>
