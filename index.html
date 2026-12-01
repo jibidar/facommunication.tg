@@ -516,6 +516,94 @@ html.dark #main-content .wo-panel {
   border-color: rgba(255,255,255,.1);
 }
 
+
+
+/* Page Yann — personnalité, clarté et détails ludiques maîtrisés */
+#main-content[data-view="yo"] .yann-profile-title,
+#main-content[data-view="yo"] .yann-section-title {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -.03em;
+}
+#main-content[data-view="yo"] .yann-profile-title > .material-symbols-outlined,
+#main-content[data-view="yo"] .yann-section-title > .material-symbols-outlined {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 2.35rem;
+  border-radius: .85rem;
+  background: #fff0e2;
+  color: #ff7900;
+  font-size: 1.35rem;
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+}
+#main-content[data-view="yo"] .yann-skill {
+  padding: .7rem .95rem;
+  border: 1px solid rgba(23,23,23,.055);
+  border-radius: 999px;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  box-shadow: 0 3px 12px rgba(23,23,23,.045);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#main-content[data-view="yo"] .yann-skill:nth-child(3n + 1) { background: #fff1e6; }
+#main-content[data-view="yo"] .yann-skill:nth-child(3n + 2) { background: #fffdf0; }
+#main-content[data-view="yo"] .yann-skill .material-symbols-outlined {
+  color: #ff7900;
+  font-size: 1.18rem;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+}
+#main-content[data-view="yo"] .yann-skill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(23,23,23,.09);
+}
+#main-content[data-view="yo"] .yann-collaboration-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 13rem;
+  padding: 1.35rem;
+  background: #ece598;
+  border: 1px solid rgba(23,23,23,.07);
+  border-radius: 1.15rem;
+  box-shadow: 0 5px 16px rgba(23,23,23,.045);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#main-content[data-view="yo"] .yann-collaboration-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 24px rgba(23,23,23,.10);
+}
+#main-content[data-view="yo"] .yann-collaboration-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin-bottom: .9rem;
+  border-radius: .95rem;
+  background: rgba(255,255,255,.58);
+  color: #d96500;
+  font-size: 1.45rem;
+}
+#main-content[data-view="yo"] .yann-collaboration-card h3 {
+  color: #171717 !important;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+#main-content[data-view="yo"] .yann-collaboration-card p { color: #343329 !important; }
+html.dark #main-content[data-view="yo"] .yann-skill { background: #242424; border-color: rgba(255,255,255,.12); color: #f3f4f6; }
+html.dark #main-content[data-view="yo"] .yann-skill:nth-child(3n + 1) { background: #30271f; }
+html.dark #main-content[data-view="yo"] .yann-skill:nth-child(3n + 2) { background: #302e20; }
+@media (prefers-reduced-motion: reduce) {
+  #main-content[data-view="yo"] .yann-skill,
+  #main-content[data-view="yo"] .yann-collaboration-card { transition: none; }
+}
+
   </style>
 
 
@@ -868,11 +956,19 @@ html.dark #main-content .wo-panel {
       Object.keys(collab).forEach(key => {
         if (key !== 'title' && key !== 'description') {
           const item = collab[key];
+          const collaborationIcons = {
+            partenaires: 'handshake',
+            intervenants: 'lightbulb',
+            stagiaires: 'school',
+            pointsFocaux: 'public',
+            clients: 'favorite'
+          };
           collabHTML += `
-            <article class="p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+            <article class="yann-collaboration-card p-6 rounded-2xl shadow-sm hover:shadow-md transition-all">
+              <span class="yann-collaboration-icon material-symbols-outlined" aria-hidden="true">${collaborationIcons[key] || 'groups'}</span>
               <h3 class="text-lg font-semibold mb-2">${item.title}</h3>
-              <p class="text-xs text-gray-500 mb-3">${item.subtitle}</p>
-              <p class="text-sm">${item.description}</p>
+              <p class="text-xs font-semibold mb-3">${item.subtitle}</p>
+              <p class="text-sm leading-relaxed">${item.description}</p>
             </article>
           `;
         }
@@ -939,7 +1035,7 @@ html.dark #main-content .wo-panel {
               <img src="images/portrait.jpg" alt="Portrait professionnel de Ayi Yann Yves Jibidar" class="rounded-3xl shadow-xl w-full object-cover max-h-96" loading="lazy" itemprop="image">
             </section>
             <section class="order-2 md:order-2">
-              <h2 class="text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-4">Ayi Yann Yves JIBIDAR</h2>
+              <h2 class="yann-profile-title text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-4"><span class="material-symbols-outlined" aria-hidden="true">waving_hand</span>Ayi Yann Yves JIBIDAR</h2>
               <div class="mb-4">
                 <span class="text-sm text-gray-600 dark:text-gray-300 block mb-1">${dict[currentLang].businessLevel}</span>
                 <span class="font-bold text-lg md:text-xl">${dict[currentLang].role}</span>
@@ -965,7 +1061,7 @@ html.dark #main-content .wo-panel {
           </div>
 
           <section id="collaboration" class="mt-16">
-            <h2 class="text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-6 ">${dict[currentLang].yo.collaboration.title}</h2>
+            <h2 class="yann-section-title text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-6"><span class="material-symbols-outlined" aria-hidden="true">handshake</span>${dict[currentLang].yo.collaboration.title}</h2>
             <p class="text-gray-700 dark:text-gray-300 mb-12  max-w-4xl mx-auto">${dict[currentLang].yo.collaboration.description}</p>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
