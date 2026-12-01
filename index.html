@@ -1522,6 +1522,7 @@ function askAI() {
       main.dataset.view = view;
       main.classList.remove('yann-panorama-active');
       main.replaceChildren();
+      main.scrollTop = 0;
       main.innerHTML = content;
       if (view === 'yo') setupYannPanorama(main);
       updateMeta();
