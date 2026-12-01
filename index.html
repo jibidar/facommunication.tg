@@ -702,6 +702,55 @@ html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboratio
   color: #f3f4f6 !important;
 }
 
+
+/* Prototype expérimental — défilement horizontal de la page Yann */
+#main-content.yann-horizontal-active {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#main-content .yann-horizontal-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: visible;
+  z-index: 1;
+}
+#main-content .yann-horizontal-track {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+  transition: transform 420ms cubic-bezier(.22, 1.16, .36, 1);
+}
+#main-content .yann-horizontal-panel {
+  flex: 0 0 auto;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+#main-content .yann-horizontal-panel-content {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+#main-content .yann-horizontal-spacer {
+  width: 1px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-content .yann-horizontal-track {
+    transition: none;
+  }
+}
+
   </style>
 
 
@@ -1354,12 +1403,90 @@ function askAI() {
   }, 2000);
 }
 
+
+    // Prototype : la molette verticale pilote une piste horizontale sur la page Yann.
+    function setupYannHorizontalScroll(main, originalContent) {
+      if (window.matchMedia('(max-width: 767px)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const original = main.firstElementChild;
+      if (!original) return;
+      const sections = Array.from(original.children).filter(node => node.nodeType === 1);
+      if (sections.length < 2) return;
+
+      const stage = document.createElement('div');
+      stage.className = 'yann-horizontal-stage';
+      const track = document.createElement('div');
+      track.className = 'yann-horizontal-track';
+
+      sections.forEach(section => {
+        const panel = document.createElement('section');
+        panel.className = 'yann-horizontal-panel';
+        const panelContent = document.createElement('div');
+        panelContent.className = 'yann-horizontal-panel-content';
+        panelContent.appendChild(section);
+        panel.appendChild(panelContent);
+        track.appendChild(panel);
+      });
+
+      stage.appendChild(track);
+      const spacer = document.createElement('div');
+      spacer.className = 'yann-horizontal-spacer';
+      main.replaceChildren(stage, spacer);
+      main.classList.add('yann-horizontal-active');
+
+      const viewportWidth = stage.clientWidth;
+      const viewportHeight = stage.clientHeight;
+      if (!viewportWidth || !viewportHeight) {
+        main.classList.remove('yann-horizontal-active');
+        main.innerHTML = originalContent;
+        return;
+      }
+
+      Array.from(track.children).forEach(panel => {
+        panel.style.width = viewportWidth + 'px';
+        panel.style.flexBasis = viewportWidth + 'px';
+      });
+
+      // Si une séquence ne tient pas en hauteur, on garde le défilement vertical classique.
+      const panelContents = Array.from(track.children).map(panel => panel.firstElementChild);
+      if (panelContents.some(panel => panel.scrollHeight > viewportHeight + 4)) {
+        main.classList.remove('yann-horizontal-active');
+        main.replaceChildren();
+        main.innerHTML = originalContent;
+        return;
+      }
+
+      const maxDistance = Math.max(0, track.scrollWidth - viewportWidth);
+      spacer.style.height = maxDistance + 'px';
+      main.scrollTop = 0;
+
+      const updateTrack = () => {
+        const distance = Math.min(main.scrollTop, maxDistance);
+        track.style.transform = 'translate3d(' + (-distance) + 'px, 0, 0)';
+      };
+      main.onscroll = updateTrack;
+
+      // Les gestes horizontaux des pavés tactiles suivent le même parcours.
+      main.onwheel = event => {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+          event.preventDefault();
+          main.scrollTop += event.deltaX;
+        }
+      };
+      updateTrack();
+    }
+
     function renderContent(view) {
       currentView = view;
       const content = views[view] ? views[view]() : views.home();
       const main = document.getElementById("main-content");
       main.dataset.view = view;
       main.innerHTML = content;
+      main.classList.remove('yann-horizontal-active');
+      main.onscroll = null;
+      main.onwheel = null;
+      if (view === 'yo') setupYannHorizontalScroll(main, content);
       updateMeta();
     }
 
