@@ -966,16 +966,26 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-icon {
       const metaDescription = viewData?.metaDescription || dict[currentLang].home.metaDescription;
       
       document.title = `Ayi Yann Yves Jibidar – ${title}`;
+      document.documentElement.lang = currentLang;
       
       let metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', metaDescription);
       
-      // Mise à jour des meta Open Graph
+      // Synchroniser les métadonnées de partage avec la langue et la rubrique affichées.
       let ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) ogTitle.setAttribute('content', `Ayi Yann Yves Jibidar – ${title}`);
       
       let ogDesc = document.querySelector('meta[property="og:description"]');
       if (ogDesc) ogDesc.setAttribute('content', metaDescription);
+
+      let ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', currentLang === 'fr' ? 'fr_TG' : 'en_US');
+
+      let twitterTitle = document.querySelector('meta[name="twitter:title"]');
+      if (twitterTitle) twitterTitle.setAttribute('content', `Ayi Yann Yves Jibidar – ${title}`);
+
+      let twitterDesc = document.querySelector('meta[name="twitter:description"]');
+      if (twitterDesc) twitterDesc.setAttribute('content', metaDescription);
     }
 
     function toggleLang() {
