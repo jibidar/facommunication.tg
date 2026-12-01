@@ -1435,6 +1435,12 @@ function askAI() {
       main.replaceChildren(stage, spacer);
       main.classList.add('yann-horizontal-active');
 
+      const mainStyle = window.getComputedStyle(main);
+      const verticalPadding = parseFloat(mainStyle.paddingTop) + parseFloat(mainStyle.paddingBottom);
+      const stageHeight = Math.max(0, main.clientHeight - verticalPadding);
+      stage.style.height = stageHeight + 'px';
+      stage.style.minHeight = '0';
+
       const viewportWidth = stage.clientWidth;
       const viewportHeight = stage.clientHeight;
       if (!viewportWidth || !viewportHeight) {
