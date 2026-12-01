@@ -265,7 +265,7 @@ html, body {
 html { scroll-behavior: auto; }
 body {
   background-color: var(--color-bg) !important;
-  background-image: url('images/Wallpaper%20Jibidar.png') !important;
+  background-image: none !important;
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -714,7 +714,7 @@ html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboratio
 
 
 <body class=" min-h-screen text-gray-900 dark:text-white font-sans antialiased bg-cover bg-center bg-fixed transition-colors duration-300"
-      style="background-image: url('images/background_00.jpg');">
+      >
  <!-- Conteneur principal en colonne -->
   <div class="flex flex-col min-h-screen">
     
@@ -1149,7 +1149,6 @@ html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboratio
               <p class="text-orange-500 text-lg md:text-xl font-medium mb-3" id="title">${dict[currentLang].title}</p>
               <p class="text-gray-600 dark:text-gray-300 mb-6" id="passion">${dict[currentLang].passion}</p>
               <p class="text-gray-700 dark:text-gray-200 leading-relaxed text-sm md:text-base mb-6">${dict[currentLang].yo.description}</p>
-              </div>
 
               <div class="flex flex-wrap gap-2.5 mt-5">
                 ${dict[currentLang].yo.competences.map((comp, index) => {
@@ -1329,12 +1328,29 @@ function askAI() {
     </div>
   `;
 
-  // Simuler une réponse IA (à remplacer par le vraie API)
+  // Réponse informative temporaire. Le texte utilisateur est inséré via textContent,
+  // jamais interprété comme du HTML.
   setTimeout(() => {
-    responseText.innerHTML = `
-      <p class="text-white"><strong>${currentLang === 'fr' ? 'Question' : 'Question'}:</strong> ${query}</p>
-      <p class="mt-2 text-white"><strong>${currentLang === 'fr' ? 'Réponse' : 'Answer'}:</strong> ${currentLang === 'fr' ? 'Cette fonctionnalité sera bientôt disponible. En attendant, vous pouvez utiliser la barre de recherche ci-dessus pour trouver des articles sur le blog.' : 'This feature will be available soon. In the meantime, you can use the search bar above to find articles on the blog.'}</p>
-    `;
+    responseText.replaceChildren();
+
+    const question = document.createElement('p');
+    question.className = 'text-white';
+    const questionLabel = document.createElement('strong');
+    questionLabel.textContent = currentLang === 'fr' ? 'Question : ' : 'Question: ';
+    question.append(questionLabel, document.createTextNode(query));
+
+    const answer = document.createElement('p');
+    answer.className = 'mt-2 text-white';
+    const answerLabel = document.createElement('strong');
+    answerLabel.textContent = currentLang === 'fr' ? 'Réponse : ' : 'Answer: ';
+    answer.append(
+      answerLabel,
+      document.createTextNode(currentLang === 'fr'
+        ? 'Cette fonctionnalité sera bientôt disponible. En attendant, vous pouvez utiliser la barre de recherche ci-dessus pour trouver des articles sur le blog.'
+        : 'This feature will be available soon. In the meantime, you can use the search bar above to find articles on the blog.')
+    );
+
+    responseText.append(question, answer);
   }, 2000);
 }
 
