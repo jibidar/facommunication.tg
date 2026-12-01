@@ -1411,20 +1411,36 @@ function askAI() {
 
       const original = main.firstElementChild;
       if (!original) return;
-      const sections = Array.from(original.children).filter(node => node.nodeType === 1);
-      if (sections.length < 2) return;
+
+      const profile = original.children[0];
+      const collaboration = original.querySelector('#collaboration');
+      if (!profile || !collaboration) return;
+
+      // Décomposer la collaboration en séquences courtes pour éviter un panneau trop haut.
+      const sequences = [profile];
+      Array.from(collaboration.children).forEach(child => {
+        if (child.matches('.grid')) {
+          Array.from(child.children).forEach(card => sequences.push(card));
+        } else {
+          sequences.push(child);
+        }
+      });
+      if (sequences.length < 2) return;
 
       const stage = document.createElement('div');
       stage.className = 'yann-horizontal-stage';
+      stage.style.height = '100%';
+      stage.style.minHeight = '0';
+
       const track = document.createElement('div');
       track.className = 'yann-horizontal-track';
 
-      sections.forEach(section => {
+      sequences.forEach(sequence => {
         const panel = document.createElement('section');
         panel.className = 'yann-horizontal-panel';
         const panelContent = document.createElement('div');
         panelContent.className = 'yann-horizontal-panel-content';
-        panelContent.appendChild(section);
+        panelContent.appendChild(sequence);
         panel.appendChild(panelContent);
         track.appendChild(panel);
       });
@@ -1437,47 +1453,51 @@ function askAI() {
 
       const mainStyle = window.getComputedStyle(main);
       const verticalPadding = parseFloat(mainStyle.paddingTop) + parseFloat(mainStyle.paddingBottom);
-      const stageHeight = Math.max(0, main.clientHeight - verticalPadding);
-      stage.style.height = stageHeight + 'px';
-      stage.style.minHeight = '0';
-
+      const viewportHeight = Math.max(0, main.clientHeight - verticalPadding);
       const viewportWidth = stage.clientWidth;
-      const viewportHeight = stage.clientHeight;
       if (!viewportWidth || !viewportHeight) {
         main.classList.remove('yann-horizontal-active');
         main.innerHTML = originalContent;
         return;
       }
 
-      Array.from(track.children).forEach(panel => {
+      const panels = Array.from(track.children);
+      panels.forEach(panel => {
         panel.style.width = viewportWidth + 'px';
         panel.style.flexBasis = viewportWidth + 'px';
+        panel.style.height = viewportHeight + 'px';
       });
 
-      // Si une séquence ne tient pas en hauteur, on garde le défilement vertical classique.
-      const panelContents = Array.from(track.children).map(panel => panel.firstElementChild);
-      if (panelContents.some(panel => panel.scrollHeight > viewportHeight + 4)) {
-        main.classList.remove('yann-horizontal-active');
-        main.replaceChildren();
-        main.innerHTML = originalContent;
-        return;
-      }
+      // Réduire très légèrement un panneau exceptionnellement haut pour le garder visible.
+      panels.forEach(panel => {
+        const inner = panel.firstElementChild;
+        const contentHeight = inner.scrollHeight;
+        if (contentHeight > viewportHeight && contentHeight > 0) {
+          const scale = Math.max(0.82, viewportHeight / contentHeight);
+          inner.style.transform = 'scale(' + scale + ')';
+          inner.style.transformOrigin = 'top center';
+          inner.style.width = (100 / scale) + '%';
+        }
+      });
 
       const maxDistance = Math.max(0, track.scrollWidth - viewportWidth);
       spacer.style.height = maxDistance + 'px';
       main.scrollTop = 0;
 
       const updateTrack = () => {
-        const distance = Math.min(main.scrollTop, maxDistance);
+        const distance = Math.max(0, Math.min(main.scrollTop, maxDistance));
         track.style.transform = 'translate3d(' + (-distance) + 'px, 0, 0)';
       };
       main.onscroll = updateTrack;
 
-      // Les gestes horizontaux des pavés tactiles suivent le même parcours.
+      // Le geste vertical pilote la progression horizontale; le pavé tactile horizontal aussi.
       main.onwheel = event => {
-        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX)
+          ? event.deltaY
+          : event.deltaX;
+        if (delta !== 0) {
           event.preventDefault();
-          main.scrollTop += event.deltaX;
+          main.scrollTop = Math.max(0, Math.min(maxDistance, main.scrollTop + delta));
         }
       };
       updateTrack();
