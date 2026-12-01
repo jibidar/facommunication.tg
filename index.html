@@ -667,6 +667,41 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-icon {
   #main-content[data-view="yo"] .yann-collaboration-card { transition: none; }
 }
 
+
+/* Correctif prioritaire — les cinq cartes de collaboration de Yann */
+#main-content[data-view="yo"] #collaboration article.yann-collaboration-card {
+  background: rgba(233, 233, 231, .70) !important;
+  color: #171717 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#main-content[data-view="yo"] #collaboration article.yann-collaboration-card:hover {
+  background: rgba(233, 233, 231, .82) !important;
+  box-shadow: none !important;
+}
+#main-content[data-view="yo"] #collaboration article.yann-collaboration-card h3,
+#main-content[data-view="yo"] #collaboration article.yann-collaboration-card p,
+#main-content[data-view="yo"] #collaboration article.yann-collaboration-card span {
+  color: #171717 !important;
+}
+#main-content[data-view="yo"] #collaboration article.yann-collaboration-card .yann-collaboration-icon {
+  background: transparent !important;
+  color: #171717 !important;
+}
+html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card {
+  background: #292d33 !important;
+  color: #f3f4f6 !important;
+}
+html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card:hover {
+  background: #343a43 !important;
+}
+html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card h3,
+html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card p,
+html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card span,
+html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card .yann-collaboration-icon {
+  color: #f3f4f6 !important;
+}
+
   </style>
 
 
