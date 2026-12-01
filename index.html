@@ -702,7 +702,69 @@ html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboratio
   color: #f3f4f6 !important;
 }
 
-  </style>
+  
+/* Page Yann — panoramique horizontal piloté par le défilement vertical */
+#main-content.yann-panorama-active {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  scrollbar-color: rgba(100,100,100,.55) transparent;
+}
+#main-content .yann-panorama-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#main-content .yann-panorama-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+  transition: transform 180ms cubic-bezier(.2,.85,.25,1);
+}
+#main-content .yann-panorama-panel {
+  flex: 0 0 auto;
+  width: var(--yann-panel-width);
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+#main-content .yann-panorama-panel-inner {
+  width: 100%;
+  max-width: 56rem;
+  max-height: 100%;
+  margin: auto;
+  box-sizing: border-box;
+}
+#main-content .yann-panorama-panel-inner > section {
+  width: 100%;
+}
+#main-content .yann-panorama-spacer {
+  width: 1px;
+  min-height: 0;
+  pointer-events: none;
+}
+#main-content .yann-panorama-panel img {
+  max-height: 58vh;
+  object-fit: cover;
+}
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  #main-content.yann-panorama-active { overflow-y: auto; }
+  #main-content .yann-panorama-track { transition: none; }
+}
+
+</style>
 
 
 
@@ -1354,12 +1416,91 @@ function askAI() {
   }, 2000);
 }
 
+
+    // Page Yann : le scroll vertical natif pilote une bande horizontale.
+    function setupYannPanorama(main) {
+      if (window.matchMedia('(max-width: 768px)').matches ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const root = main.firstElementChild;
+      if (!root) return;
+      const profile = root.querySelector(':scope > .grid');
+      const collaboration = root.querySelector('#collaboration');
+      if (!profile || !collaboration) return;
+
+      const profileChildren = Array.from(profile.children);
+      const collabTitle = collaboration.querySelector('h2');
+      const collabDescription = collaboration.querySelector(':scope > p');
+      const cardsGrid = collaboration.querySelector(':scope > .grid');
+      if (profileChildren.length < 2 || !collabTitle || !collabDescription || !cardsGrid) return;
+
+      const sequences = [
+        profileChildren[0],
+        profileChildren[1],
+        collabTitle,
+        collabDescription,
+        ...Array.from(cardsGrid.children)
+      ];
+
+      const stage = document.createElement('div');
+      stage.className = 'yann-panorama-stage';
+      const track = document.createElement('div');
+      track.className = 'yann-panorama-track';
+      stage.appendChild(track);
+
+      sequences.forEach(node => {
+        const panel = document.createElement('section');
+        panel.className = 'yann-panorama-panel';
+        const inner = document.createElement('div');
+        inner.className = 'yann-panorama-panel-inner';
+        inner.appendChild(node);
+        panel.appendChild(inner);
+        track.appendChild(panel);
+      });
+
+      const spacer = document.createElement('div');
+      spacer.className = 'yann-panorama-spacer';
+      main.innerHTML = '';
+      main.append(stage, spacer);
+      main.classList.add('yann-panorama-active');
+
+      let maxDistance = 0;
+      let frame = 0;
+      const measure = () => {
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        if (!width || !height) return;
+        stage.style.height = height + 'px';
+        track.querySelectorAll('.yann-panorama-panel').forEach(panel => {
+          panel.style.setProperty('--yann-panel-width', width + 'px');
+          panel.style.width = width + 'px';
+        });
+        maxDistance = Math.max(0, track.scrollWidth - width);
+        spacer.style.height = maxDistance + 'px';
+        main.scrollTop = Math.min(main.scrollTop, maxDistance);
+        update();
+      };
+      const update = () => {
+        const distance = Math.max(0, Math.min(main.scrollTop, maxDistance));
+        track.style.transform = 'translate3d(' + (-distance) + 'px,0,0)';
+      };
+      main.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(measure);
+      }, { passive: true });
+      requestAnimationFrame(measure);
+    }
+
     function renderContent(view) {
       currentView = view;
       const content = views[view] ? views[view]() : views.home();
       const main = document.getElementById("main-content");
       main.dataset.view = view;
+      main.classList.remove('yann-panorama-active');
+      main.replaceChildren();
       main.innerHTML = content;
+      if (view === 'yo') setupYannPanorama(main);
       updateMeta();
     }
 
