@@ -492,7 +492,7 @@ html.dark .yann-skill {
   color: #f3f4f6;
 }
 .yann-collaboration-scope article {
-  background: #ece598 !important;
+  background: rgba(233, 233, 231, .70) !important;
   color: #171717 !important;
   border: 1px solid rgba(23,23,23,.08);
   box-shadow: 0 6px 18px rgba(23,23,23,.06);
@@ -1483,7 +1483,7 @@ function askAI() {
       let frame = 0;
       const measure = () => {
         const width = stage.clientWidth;
-        const height = stage.clientHeight;
+        const height = main.clientHeight;
         if (!width || !height) return;
         stage.style.height = height + 'px';
         track.querySelectorAll('.yann-panorama-panel').forEach(panel => {
@@ -1499,11 +1499,18 @@ function askAI() {
         const distance = Math.max(0, Math.min(main.scrollTop, maxDistance));
         track.style.transform = 'translate3d(' + (-distance) + 'px,0,0)';
       };
-      main.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', () => {
+      const onResize = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(measure);
-      }, { passive: true });
+      };
+      main.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      main._yannPanoramaCleanup = () => {
+        cancelAnimationFrame(frame);
+        main.removeEventListener('scroll', update);
+        window.removeEventListener('resize', onResize);
+        delete main._yannPanoramaCleanup;
+      };
       requestAnimationFrame(measure);
     }
 
@@ -1511,6 +1518,7 @@ function askAI() {
       currentView = view;
       const content = views[view] ? views[view]() : views.home();
       const main = document.getElementById("main-content");
+      if (main._yannPanoramaCleanup) main._yannPanoramaCleanup();
       main.dataset.view = view;
       main.classList.remove('yann-panorama-active');
       main.replaceChildren();
