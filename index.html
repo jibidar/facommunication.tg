@@ -491,15 +491,15 @@ html.dark .yann-skill {
   border-color: rgba(255,255,255,.12);
   color: #f3f4f6;
 }
-#collaboration article {
+.yann-collaboration-scope article {
   background: #ece598 !important;
   color: #171717 !important;
   border: 1px solid rgba(23,23,23,.08);
   box-shadow: 0 6px 18px rgba(23,23,23,.06);
 }
-#collaboration article h3,
-#collaboration article p,
-#collaboration article span {
+.yann-collaboration-scope article h3,
+.yann-collaboration-scope article p,
+.yann-collaboration-scope article span {
   color: #171717 !important;
 }
 #main-content[data-view="fa"] h2,
@@ -669,36 +669,36 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-icon {
 
 
 /* Correctif prioritaire — les cinq cartes de collaboration de Yann */
-#main-content[data-view="yo"] #collaboration article.yann-collaboration-card {
+#main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card {
   background: rgba(233, 233, 231, .70) !important;
   color: #171717 !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-#main-content[data-view="yo"] #collaboration article.yann-collaboration-card:hover {
+#main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card:hover {
   background: rgba(233, 233, 231, .82) !important;
   box-shadow: none !important;
 }
-#main-content[data-view="yo"] #collaboration article.yann-collaboration-card h3,
-#main-content[data-view="yo"] #collaboration article.yann-collaboration-card p,
-#main-content[data-view="yo"] #collaboration article.yann-collaboration-card span {
+#main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card h3,
+#main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card p,
+#main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card span {
   color: #171717 !important;
 }
-#main-content[data-view="yo"] #collaboration article.yann-collaboration-card .yann-collaboration-icon {
+#main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card .yann-collaboration-icon {
   background: transparent !important;
   color: #171717 !important;
 }
-html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card {
+html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card {
   background: #292d33 !important;
   color: #f3f4f6 !important;
 }
-html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card:hover {
+html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card:hover {
   background: #343a43 !important;
 }
-html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card h3,
-html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card p,
-html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card span,
-html.dark #main-content[data-view="yo"] #collaboration article.yann-collaboration-card .yann-collaboration-icon {
+html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card h3,
+html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card p,
+html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card span,
+html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-collaboration-card .yann-collaboration-icon {
   color: #f3f4f6 !important;
 }
 
@@ -1434,12 +1434,27 @@ function askAI() {
       const cardsGrid = collaboration.querySelector(':scope > .grid');
       if (profileChildren.length < 2 || !collabTitle || !collabDescription || !cardsGrid) return;
 
+      const profileDetailNodes = Array.from(profileChildren[1].children);
+      const identityPanel = document.createElement('div');
+      const expertisePanel = document.createElement('div');
+      identityPanel.className = 'yann-panorama-copy';
+      expertisePanel.className = 'yann-panorama-copy';
+      profileDetailNodes.slice(0, 5).forEach(node => identityPanel.appendChild(node));
+      profileDetailNodes.slice(5).forEach(node => expertisePanel.appendChild(node));
+
+      const collaborationCards = Array.from(cardsGrid.children).map(card => {
+        const scope = document.createElement('div');
+        scope.className = 'yann-collaboration-scope';
+        scope.appendChild(card);
+        return scope;
+      });
       const sequences = [
         profileChildren[0],
-        profileChildren[1],
+        identityPanel,
+        expertisePanel,
         collabTitle,
         collabDescription,
-        ...Array.from(cardsGrid.children)
+        ...collaborationCards
       ];
 
       const stage = document.createElement('div');
