@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr" itemscope itemtype="https://schema.org/Person">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -256,7 +256,7 @@
     scrollbar-color: rgba(100, 100, 100, 0.5) transparent;
   }
   
-/* --- Evolution progressive : fond CS + contenant liquid glass --- */
+/* --- Contenant liquid glass --- */
 html, body {
   width: 100%;
   height: 100%;
@@ -265,11 +265,6 @@ html, body {
 html { scroll-behavior: auto; }
 body {
   background-color: var(--color-bg) !important;
-  background-image: url('images/Wallpaper Jibidar.png') !important;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
 }
 body > .flex.flex-col.min-h-screen {
   height: 100vh;
@@ -317,7 +312,6 @@ html.dark #main-content {
   box-shadow: 0 24px 70px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .12);
 }
 @media (max-width: 768px) {
-  body { background-attachment: scroll; }
   body > .flex.flex-col.min-h-screen { height: 100vh; height: 100dvh; }
   #main-content {
     border-radius: 1rem;
@@ -726,7 +720,9 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
   width: max-content;
   height: 100%;
   will-change: transform;
-  transition: transform 180ms cubic-bezier(.2,.85,.25,1);
+}
+#main-content.yann-panorama-animating .yann-panorama-track {
+  transition: transform 360ms cubic-bezier(.2,.85,.25,1);
 }
 #main-content .yann-panorama-panel {
   flex: 0 0 auto;
@@ -755,15 +751,88 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
   min-height: 0;
   pointer-events: none;
 }
-#main-content .yann-panorama-panel img {
-  max-height: 58vh;
-  object-fit: cover;
+#main-content .yann-panorama-panel:first-child .yann-panorama-panel-inner {
+  width: 100%;
+  max-width: 34rem;
 }
 @media (max-width: 768px), (prefers-reduced-motion: reduce) {
   #main-content.yann-panorama-active { overflow-y: auto; }
   #main-content .yann-panorama-track { transition: none; }
 }
 
+
+/* Ajustements éditoriaux des cinq panneaux Yann */
+#main-content .yann-panorama-panel:first-child .yann-panorama-panel-inner {
+  width: 100%;
+  max-width: 64rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+#main-content .yann-panorama-panel:first-child {
+  align-items: flex-start;
+}
+#main-content .yann-panorama-panel:first-child .yann-profile-layout {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+#main-content .yann-panorama-panel:first-child img,
+#main-content[data-view="yo"] .yann-profile-layout > section:first-child img {
+  display: block;
+  width: auto !important;
+  height: auto;
+  max-width: 100%;
+  max-height: min(68vh, 22rem);
+  object-fit: contain !important;
+  margin: 0 auto;
+}
+#main-content .yann-panorama-panel:nth-child(2) .yann-panorama-panel-inner {
+  max-width: 48rem;
+}
+#main-content .yann-panorama-panel--text {
+  align-items: flex-start;
+}
+#main-content .yann-panorama-panel--text .yann-panorama-panel-inner {
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 0 auto;
+  padding-top: .5rem;
+  padding-bottom: .75rem;
+  scrollbar-width: thin;
+}
+#main-content .yann-panorama-panel--text .yann-panorama-copy p,
+#main-content[data-view="yo"] .yann-presentation-copy p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+#main-content .yann-panorama-panel:nth-child(2) .yann-panorama-copy p + p,
+#main-content[data-view="yo"] .yann-presentation-copy p + p {
+  margin-top: 1.25rem;
+}
+#main-content .yann-panorama-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-content: start;
+}
+#main-content .yann-panorama-card-grid .yann-collaboration-card {
+  height: auto;
+  min-height: 0;
+}
+#main-content .yann-panorama-collaboration {
+  display: grid;
+  gap: 1rem;
+}
+#main-content .yann-panorama-collaboration .yann-collaboration-card {
+  min-height: 0;
+}
+@media (max-width: 900px) {
+  #main-content .yann-panorama-panel:first-child .yann-profile-layout {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    gap: 1rem;
+  }
+}
 </style>
 
 
@@ -821,10 +890,10 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
     const dict = {
       fr: {
         title: "Consultant IT & créatif multidisciplinaire",
-        passion: "Tout ce que je sais, c'est que je ne sais rien.",
+        passion: "« Tout ce que je sais, c'est que je ne sais rien. »",
         carousel: "Projets en cours",
         businessLevel: "Auto-entrepreneur",
-        role : "Fondateur - FA COMMUNICATION",
+        role : "Fondateur de FA COMMUNICATION",
         home: {
           description: "Studio créatif et digital basé à Lomé.",
           slogan: "La passion de toujours mieux faire.",
@@ -858,6 +927,17 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
               description: "Solutions web, CMS, réseaux sociaux et SEO au service de votre visibilité digitale.",
               items: ["Sites web, CMS & SEO", "UX/UI design", "Formation & stratégie digitale", "Réseaux sociaux & e-réputation"]
             },
+            administrationServeurs: {
+              title: "Administration serveurs & web",
+              description: "Configuration et administration d'environnements serveurs cloud, déploiement et maintenance de sites web.",
+              items: [
+                "Configuration et administration de serveurs VPS / Cloud",
+                "Gestion d'hébergements avec cPanel & Plesk",
+                "Déploiement et maintenance de sites web",
+                "Gestion des noms de domaine, DNS, SSL et messagerie",
+                "Sécurisation, sauvegardes et optimisation des serveurs"
+              ]
+            },
             evenementiel: {
               title: "Événementiel",
               description: "Création et gestion d'événements engageants et mémorables.",
@@ -877,7 +957,11 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
         },
         yo: {
           title: "Ayi Yann Yves Jibidar - Profil",
-          description: "Je suis le fondateur unique de FA COMMUNICATION, un Studio créatif et digital basé à Lomé, Togo. Je suis développeur web, sysadmin, administrateur de base de données, graphiste, rédacteur web et dessinateur. J'interviens également comme consultant IT, apportant mon expertise dans la conception et l'optimisation de solutions numériques et digitales. Je réalise chaque projet de A à Z.",
+          description: [
+            "Je suis le fondateur unique de FA COMMUNICATION, un Studio créatif et digital basé à Lomé, Togo.",
+            "Je suis développeur web, sysadmin, administrateur de base de données, graphiste, rédacteur web et dessinateur.",
+            "J'interviens également comme consultant IT, apportant mon expertise dans la conception et l'optimisation de solutions numériques et digitales. Je réalise chaque projet de A à Z."
+          ],
           metaDescription: "Ayi Yann Yves Jibidar - Fondateur de FA COMMUNICATION, consultant IT, développeur web, graphiste, illustrateur. Expert en solutions numériques à Lomé, Togo.",
           competences: ["Stratégie Digitale", "Développement Fullstack", "UX/UI Design", "DevOps", "Administration VPS", "Identité visuelle", "Graphisme", "Dessin"],
           actions: { cv: "CV & LinkedIn", arts: "Arts & Instagram", pro: "Pro & Mail" },
@@ -926,6 +1010,8 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
           title: "Accès Client",
           description: "Connectez-vous pour accéder à votre espace sécurisé.",
           metaDescription: "Espace client sécurisé FA COMMUNICATION. Accès privé aux services et projets.",
+          comingSoonTitle: "Votre espace client arrive bientôt !",
+          comingSoonMessage: "Nous préparons un environnement dédié pour faciliter le suivi et la gestion de vos projets. Encore un peu de patience !",
           username: "Identifiant",
           password: "Mot de passe",
           login: "Connexion",
@@ -972,6 +1058,17 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
               description: "Web solutions, CMS, social networks and SEO at the service of your digital visibility.",
               items: ["Websites, CMS & SEO", "UX/UI design", "Training & digital strategy", "Social networks & e-reputation"]
             },
+            administrationServeurs: {
+              title: "Servers & Web Administration",
+              description: "Configuration and administration of cloud server environments, website deployment and maintenance.",
+              items: [
+                "Configuration and administration of VPS / Cloud servers",
+                "Hosting management with cPanel & Plesk",
+                "Website deployment and maintenance",
+                "Domain name, DNS, SSL and email management",
+                "Server security, backups and optimization"
+              ]
+            },
             evenementiel: {
               title: "Events",
               description: "Creation and management of engaging and memorable events.",
@@ -991,7 +1088,11 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
         },
         yo: {
           title: "Ayi Yann Yves Jibidar - Profile",
-          description: "I am the sole founder of FA COMMUNICATION, a creative communication studio based in Lomé, Togo. I am a web developer, sysadmin, database administrator, graphic designer, web writer, and illustrator. I also work as an IT consultant, bringing my expertise in the design and optimization of digital solutions. I carry out each project from A to Z.",
+          description: [
+            "I am the sole founder of FA COMMUNICATION, a creative communication studio based in Lomé, Togo.",
+            "I am a web developer, sysadmin, database administrator, graphic designer, web writer, and illustrator.",
+            "I also work as an IT consultant, bringing my expertise in the design and optimization of digital solutions. I carry out each project from A to Z."
+          ],
           metaDescription: "Ayi Yann Yves Jibidar, IT and digital transformation consultant and founder of FA COMMUNICATION. Web development, graphic design, illustration and digital solutions in Lomé, Togo.",
           competences: ["Digital Strategy", "Fullstack Development", "UX/UI Design", "DevOps", "VPS Administration", "Visual Identity", "Graphic Design", "Drawing"],
           actions: { cv: "CV & LinkedIn", arts: "Arts & Instagram", pro: "Business & Email" },
@@ -1040,6 +1141,8 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
           title: "Client Access",
           description: "Log in to access your secure space.",
           metaDescription: "Secure FA COMMUNICATION client space. Private access to services and projects.",
+          comingSoonTitle: "Your client area is coming soon!",
+          comingSoonMessage: "We are preparing a dedicated space to make it easier to track and manage your projects. Thank you for your patience!",
           username: "Username",
           password: "Password",
           login: "Login",
@@ -1098,7 +1201,7 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
           servicesHTML += `
             <article class="fa-service-card text-sm text-gray-600 dark:text-gray-300">
               <h3 class="fa-section-title text-xl font-bold mb-3">
-                <span class="material-symbols-outlined" aria-hidden="true">${({conseils:'lightbulb',identite:'fingerprint',publicite:'campaign',digital:'devices',evenementiel:'event',graphisme:'palette',dessin:'draw'})[key] || 'auto_awesome'}</span>
+                <span class="material-symbols-outlined" aria-hidden="true">${({conseils:'lightbulb',identite:'fingerprint',publicite:'campaign',digital:'devices',administrationServeurs:'dns',evenementiel:'event',graphisme:'palette',dessin:'draw'})[key] || 'auto_awesome'}</span>
                 <span>${service.title}</span>
               </h3>
               <p class="text-sm mb-4 text-gray-600 dark:text-gray-300">${service.description}</p>
@@ -1198,19 +1301,18 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
       
       yo: () => `
         <div class="w-full max-w-6xl mx-auto px-4">
-          <div class="grid md:grid-cols-2 gap-8 items-start mb-1">
+          <div class="yann-profile-layout grid md:grid-cols-2 gap-8 items-start mb-1">
             <section class="order-1 md:order-1">
               <img src="images/portrait.jpg" alt="Portrait professionnel de Ayi Yann Yves Jibidar" class="rounded-3xl shadow-xl w-full object-cover max-h-96" loading="lazy" itemprop="image">
             </section>
             <section class="order-2 md:order-2">
               <h2 class="yann-profile-title text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-4">Ayi Yann Yves JIBIDAR</h2>
               <div class="mb-4">
-                <span class="text-sm text-gray-600 dark:text-gray-300 block mb-1">${dict[currentLang].businessLevel}</span>
+                <span class="text-sm text-gray-600 dark:text-gray-300 block mb-1">${dict[currentLang].businessLevel}${currentLang === 'fr' ? ' —' : ''}</span>
                 <span class="font-bold text-lg md:text-xl">${dict[currentLang].role}</span>
               </div>
               <p class="text-orange-500 text-lg md:text-xl font-medium mb-3" id="title">${dict[currentLang].title}</p>
               <p class="text-gray-600 dark:text-gray-300 mb-6" id="passion">${dict[currentLang].passion}</p>
-              <p class="text-gray-700 dark:text-gray-200 leading-relaxed text-sm md:text-base mb-6">${dict[currentLang].yo.description}</p>
 
               <div class="flex flex-wrap gap-2.5 mt-5">
                 ${dict[currentLang].yo.competences.map((comp, index) => {
@@ -1226,6 +1328,10 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
               </div>
             </section>
           </div>
+
+          <section id="yann-presentation" class="yann-panorama-copy yann-presentation-copy">
+            ${dict[currentLang].yo.description.map(paragraph => `<p class="text-gray-700 dark:text-gray-300 leading-relaxed text-base md:text-lg">${paragraph}</p>`).join('')}
+          </section>
 
           <section id="collaboration" class="mt-16">
             <h2 class="yann-section-title text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-6"><span class="material-symbols-outlined" aria-hidden="true">handshake</span>${dict[currentLang].yo.collaboration.title}</h2>
@@ -1288,6 +1394,14 @@ html.dark #main-content[data-view="yo"] .yann-collaboration-scope article.yann-c
        <div class="w-full max-w-4xl mx-auto px-4">
   <h2 class="text-2xl md:text-2xl font-semibold text-gray-800 dark:text-white mb-6">${dict[currentLang].he.title}</h2>
   <p class="text-gray-600 dark:text-gray-300 mb-8">${dict[currentLang].he.description}</p>
+
+  <div class="flex items-start gap-3 mb-6" role="note" aria-labelledby="he-coming-soon-title">
+    <span class="material-symbols-outlined mt-0.5 flex-shrink-0 text-orange-500" aria-hidden="true">schedule</span>
+    <div class="min-w-0">
+      <h3 id="he-coming-soon-title" class="text-base sm:text-lg font-semibold text-gray-800 dark:text-white mb-1">${dict[currentLang].he.comingSoonTitle}</h3>
+      <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">${dict[currentLang].he.comingSoonMessage}</p>
+    </div>
+  </div>
   
   <form class="space-y-4">
     <div>
@@ -1417,7 +1531,7 @@ function askAI() {
 }
 
 
-    // Page Yann : le scroll vertical natif pilote une bande horizontale.
+    // Page Yann : une séquence complète par geste de défilement.
     function setupYannPanorama(main) {
       if (window.matchMedia('(max-width: 768px)').matches ||
           window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1425,36 +1539,45 @@ function askAI() {
       const root = main.firstElementChild;
       if (!root) return;
       const profile = root.querySelector(':scope > .grid');
+      const presentation = root.querySelector('#yann-presentation');
       const collaboration = root.querySelector('#collaboration');
-      if (!profile || !collaboration) return;
+      if (!profile || !presentation || !collaboration) return;
 
-      const profileChildren = Array.from(profile.children);
       const collabTitle = collaboration.querySelector('h2');
       const collabDescription = collaboration.querySelector(':scope > p');
       const cardsGrid = collaboration.querySelector(':scope > .grid');
-      if (profileChildren.length < 2 || !collabTitle || !collabDescription || !cardsGrid) return;
+      if (!collabTitle || !collabDescription || !cardsGrid) return;
 
-      const profileDetailNodes = Array.from(profileChildren[1].children);
-      const identityPanel = document.createElement('div');
-      const expertisePanel = document.createElement('div');
-      identityPanel.className = 'yann-panorama-copy';
-      expertisePanel.className = 'yann-panorama-copy';
-      profileDetailNodes.slice(0, 5).forEach(node => identityPanel.appendChild(node));
-      profileDetailNodes.slice(5).forEach(node => expertisePanel.appendChild(node));
+      const collaborationIntro = document.createElement('div');
+      collaborationIntro.className = 'yann-panorama-copy';
+      collaborationIntro.append(collabTitle, collabDescription);
 
-      const collaborationCards = Array.from(cardsGrid.children).map(card => {
+      const cardNodes = Array.from(cardsGrid.children);
+      if (cardNodes.length !== 5) return;
+      const collaborationCards = cardNodes.map(card => {
         const scope = document.createElement('div');
         scope.className = 'yann-collaboration-scope';
         scope.appendChild(card);
         return scope;
       });
+
+      const makeCardGroup = cards => {
+        const group = document.createElement('div');
+        group.className = 'yann-panorama-card-grid';
+        cards.forEach(card => group.appendChild(card));
+        return group;
+      };
+
+      const collaborationPanel = document.createElement('div');
+      collaborationPanel.className = 'yann-panorama-copy yann-panorama-collaboration';
+      collaborationPanel.append(collaborationIntro, collaborationCards[0]);
+
       const sequences = [
-        profileChildren[0],
-        identityPanel,
-        expertisePanel,
-        collabTitle,
-        collabDescription,
-        ...collaborationCards
+        profile,
+        presentation,
+        collaborationPanel,
+        makeCardGroup([collaborationCards[1], collaborationCards[2]]),
+        makeCardGroup([collaborationCards[3], collaborationCards[4]])
       ];
 
       const stage = document.createElement('div');
@@ -1463,9 +1586,10 @@ function askAI() {
       track.className = 'yann-panorama-track';
       stage.appendChild(track);
 
-      sequences.forEach(node => {
+      sequences.forEach((node, index) => {
         const panel = document.createElement('section');
-        panel.className = 'yann-panorama-panel';
+        panel.className = 'yann-panorama-panel' + (index === 0 ? '' : ' yann-panorama-panel--text');
+        panel.setAttribute('aria-label', 'Séquence ' + (index + 1) + ' sur 5');
         const inner = document.createElement('div');
         inner.className = 'yann-panorama-panel-inner';
         inner.appendChild(node);
@@ -1479,42 +1603,139 @@ function askAI() {
       main.append(stage, spacer);
       main.classList.add('yann-panorama-active');
 
+      const panelCount = sequences.length;
+      let panelWidth = 0;
       let maxDistance = 0;
       let frame = 0;
-      const measure = () => {
-        const width = stage.clientWidth;
-        const height = main.clientHeight;
-        if (!width || !height) return;
-        stage.style.height = height + 'px';
-        track.querySelectorAll('.yann-panorama-panel').forEach(panel => {
-          panel.style.setProperty('--yann-panel-width', width + 'px');
-          panel.style.width = width + 'px';
-        });
-        maxDistance = Math.max(0, track.scrollWidth - width);
-        spacer.style.height = maxDistance + 'px';
-        main.scrollTop = Math.min(main.scrollTop, maxDistance);
-        update();
-      };
+      let snapTimer = 0;
+      let wheelEndTimer = 0;
+      let animationTimer = 0;
+      let wheelGestureActive = false;
+      let pointerDown = false;
+
+      const clampIndex = index => Math.max(0, Math.min(panelCount - 1, index));
+
       const update = () => {
         const distance = Math.max(0, Math.min(main.scrollTop, maxDistance));
         track.style.transform = 'translate3d(' + (-distance) + 'px,0,0)';
       };
+
+      const goToPanel = (index, animated) => {
+        if (!panelWidth) return;
+        clearTimeout(animationTimer);
+        if (animated) {
+          main.classList.add('yann-panorama-animating');
+        } else {
+          main.classList.remove('yann-panorama-animating');
+        }
+        main.scrollTop = clampIndex(index) * panelWidth;
+        update();
+        if (animated) {
+          animationTimer = window.setTimeout(() => {
+            main.classList.remove('yann-panorama-animating');
+          }, 430);
+        }
+      };
+
+      const measure = () => {
+        const previousIndex = panelWidth ? Math.round(main.scrollTop / panelWidth) : 0;
+        const width = stage.clientWidth;
+        const height = main.clientHeight;
+        if (!width || !height) return;
+
+        stage.style.height = height + 'px';
+        panelWidth = width;
+        track.querySelectorAll('.yann-panorama-panel').forEach(panel => {
+          panel.style.setProperty('--yann-panel-width', width + 'px');
+          panel.style.width = width + 'px';
+        });
+
+        maxDistance = Math.max(0, (panelCount - 1) * panelWidth);
+        spacer.style.height = maxDistance + 'px';
+        main.scrollTop = Math.min(previousIndex * panelWidth, maxDistance);
+        update();
+      };
+
+      const onScroll = () => {
+        update();
+        if (wheelGestureActive || pointerDown || !panelWidth) return;
+        clearTimeout(snapTimer);
+        snapTimer = window.setTimeout(() => {
+          const nearestIndex = Math.round(main.scrollTop / panelWidth);
+          goToPanel(nearestIndex, true);
+        }, 150);
+      };
+
+      const onPointerDown = () => {
+        pointerDown = true;
+        clearTimeout(snapTimer);
+      };
+
+      const onPointerUp = () => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        if (!wheelGestureActive && panelWidth) {
+          clearTimeout(snapTimer);
+          snapTimer = window.setTimeout(() => {
+            const nearestIndex = Math.round(main.scrollTop / panelWidth);
+            goToPanel(nearestIndex, true);
+          }, 120);
+        }
+      };
+
+      const onWheel = event => {
+        if (!panelWidth || !event.deltaY) return;
+
+        const scrollablePanel = event.target.closest('.yann-panorama-panel:nth-child(n + 4) .yann-panorama-panel-inner');
+        if (scrollablePanel) {
+          const maxScroll = scrollablePanel.scrollHeight - scrollablePanel.clientHeight;
+          const canScrollInternally = event.deltaY > 0
+            ? scrollablePanel.scrollTop < maxScroll
+            : scrollablePanel.scrollTop > 0;
+          if (canScrollInternally) return;
+        }
+
+        event.preventDefault();
+
+        if (!wheelGestureActive) {
+          wheelGestureActive = true;
+          const currentIndex = Math.round(main.scrollTop / panelWidth);
+          goToPanel(currentIndex + (event.deltaY > 0 ? 1 : -1), true);
+        }
+
+        clearTimeout(wheelEndTimer);
+        wheelEndTimer = window.setTimeout(() => {
+          wheelGestureActive = false;
+        }, 220);
+      };
+
       const onResize = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(measure);
       };
-      main.addEventListener('scroll', update, { passive: true });
+
+      main.addEventListener('scroll', onScroll, { passive: true });
+      main.addEventListener('wheel', onWheel, { passive: false });
+      main.addEventListener('pointerdown', onPointerDown, { passive: true });
+      window.addEventListener('pointerup', onPointerUp, { passive: true });
       window.addEventListener('resize', onResize, { passive: true });
+
       main._yannPanoramaCleanup = () => {
         cancelAnimationFrame(frame);
-        main.removeEventListener('scroll', update);
+        clearTimeout(snapTimer);
+        clearTimeout(wheelEndTimer);
+        clearTimeout(animationTimer);
+        main.removeEventListener('scroll', onScroll);
+        main.removeEventListener('wheel', onWheel);
+        main.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointerup', onPointerUp);
         window.removeEventListener('resize', onResize);
+        main.classList.remove('yann-panorama-animating');
         delete main._yannPanoramaCleanup;
       };
-      requestAnimationFrame(measure);
-    }
 
-    function renderContent(view) {
+      requestAnimationFrame(measure);
+    }    function renderContent(view) {
       currentView = view;
       const content = views[view] ? views[view]() : views.home();
       const main = document.getElementById("main-content");
